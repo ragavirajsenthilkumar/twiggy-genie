@@ -1,0 +1,31 @@
+# Environment and secrets
+.env*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db*
+
+# Logs and command history
+*.log
+*history*.txt
+
+# Backups
+backup_*/
+
+# Additional backup files
+*.bak
+*.backup
+*.before_*
+*_backup.json

@@ -1,0 +1,64 @@
+{
+    "project": "Twiggy Genie",
+    "evaluation_type": "Supplied Sample Intents",
+    "intents_available": 40,
+    "intents_selected": 1,
+    "passed": 1,
+    "failed": 0,
+    "review_required": 0,
+    "rate_limited": 0,
+    "success_rate_percent": 100.0,
+    "evaluation_metrics": {
+        "task_success": {
+            "passed": 1,
+            "failed": 0,
+            "review_required": 0,
+            "success_rate_percent": 100.0,
+            "evaluated_without_review": 1
+        },
+        "constraint_violations": 0,
+        "average_tool_calls": 3.0,
+        "average_latency_seconds": 8.5305,
+        "rate_limited_requests": 0,
+        "request_interval_seconds": 5,
+        "cost": {
+            "estimated_cost_usd": null,
+            "status": "Unavailable: Gemini token usage metadata is not exposed by the agent."
+        }
+    },
+    "individual_metrics": [
+        {
+            "intent_id": 23,
+            "latency_seconds": 8.5305,
+            "tool_calls": 3,
+            "status": "PASS"
+        }
+    ],
+    "results": [
+        {
+            "intent_id": 23,
+            "text": "jain food, gluten free",
+            "city": "Pune",
+            "diet": "jain",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "Here are some Jain-friendly and gluten-free options available from our North Indian restaurants:\n\n### **Masala Kitchen 17**\n* **Jeera Rice** – ₹286 (Spice Level: 1, Prep: 20 mins)\n* **Jeera Rice** – ₹343 (Spice Level: 0, Prep: 15 mins)\n* **Jeera Rice (Large)** – ₹286 (Spice Level: 1, Prep: 18 mins)\n* **Paneer Butter Masala** – ₹343 (Contains dairy, Spice Level: 3, Prep: 18 mins)\n* **Paneer Butter Masala (Combo)** – ₹286 (Contains dairy, Spice Level: 2, Prep: 18 mins)\n* **Paneer Butter Masala (Large)** – ₹286 (Contains dairy, Spice Level: 2, Prep: 12 mins)\n\n### **Spice Express 89**\n* **Jeera Rice** – ₹341 (Spice Level: 1, Prep: 25 mins)\n* **Jeera Rice** – ₹272 (Spice Level: 0, Prep: 10 mins)\n* **Jeera Rice (Combo)** – ₹409 (Spice Level: 1, Prep: 18 mins)\n* **Paneer Butter Masala (Regular)** – ₹272 (Contains dairy, Spice Level: 3, Prep: 10 mins)\n* **Paneer Butter Masala (Regular)** – ₹341 (Contains dairy, Spice Level: 2, Prep: 12 mins)\n* **Paneer Butter Masala (Large)** – ₹409 (Contains dairy, Spice Level: 1, Prep: 20 mins)\n\nWould you like to add any of these items to your cart? Please let me know your choice and quantity!",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        }
+    ]
+}

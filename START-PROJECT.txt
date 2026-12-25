@@ -1,0 +1,35 @@
+TWIGGY GENIE PROJECT
+
+Project folder:
+C:\Users\ragav\twiggy-genie
+
+1. Open PowerShell Window 1 — Commerce API
+
+cd C:\Users\ragav\twiggy-genie
+.venv\Scripts\activate
+py -m uvicorn app.api.main:app --host 127.0.0.1 --port 8002
+
+2. Open PowerShell Window 2 — MCP Server
+
+cd C:\Users\ragav\twiggy-genie
+.venv\Scripts\activate
+py -m app.mcp_server.server
+
+MCP endpoint:
+http://127.0.0.1:8003/mcp
+
+Commerce API:
+http://127.0.0.1:8002
+
+IMPORTANT:
+- Start the Commerce API first.
+- Start the MCP server second.
+- Keep both PowerShell windows running.
+- Do not close either window while testing.
+- User tokens and carts are currently stored in memory and reset when the Commerce API restarts.
+
+PROJECT PROGRESS:
+Day 1 — Commerce API: Complete
+Day 2 — MCP Server: Complete
+Day 3 — Genie AI Agent and Web App: Pending
+Day 4 — Evaluation, README, deployment and GitHub: Pending
