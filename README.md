@@ -245,6 +245,39 @@ The MCP server provides eight tools:
 
 The MCP server uses bearer-token authentication to identify users and protect their data.
 
+### Generate an Evaluation User Token
+
+The public FastAPI backend provides an evaluation endpoint that creates a fresh evaluation user and returns a bearer token.
+
+**Endpoint:** `POST http://3.110.194.76/api/eval/token`
+
+Example request body:
+
+```json
+{
+  "diet": "veg",
+  "allergens": ["peanuts"],
+  "city": "Ponneri",
+  "budget": 500
+}
+```
+
+Supported diet values are `veg`, `jain`, `eggetarian` and `nonveg`. The `allergens`, `city` and `budget` fields configure the evaluation user's profile.
+
+Example request using Windows Command Prompt:
+
+```cmd
+curl.exe -X POST http://3.110.194.76/api/eval/token -H "Content-Type: application/json" -d "{\"diet\":\"veg\",\"allergens\":[\"peanuts\"],\"city\":\"Ponneri\",\"budget\":500}"
+```
+
+The response includes a newly generated `token` (along with user and profile information). Use the token as a bearer token when connecting to the MCP endpoint:
+
+```http
+Authorization: Bearer <token>
+```
+
+Keep the token private. Do not paste it into public issue trackers, source code, screenshots or Git commits. Generate a fresh evaluation token when a new isolated evaluation user is required.
+
 Order placement requires a valid, unexpired preview confirmation.
 
 The agent must obtain explicit user confirmation before placing an order.
@@ -330,7 +363,7 @@ The following application workflows were successfully tested:
 - Restaurant discovery and filtering.
 - Restaurant menu retrieval through MCP.
 - Dietary and allergen-aware menu filtering.
-- Shopping cart management.
+- Shopping cart item addition and cart viewing.
 - Order preview and explicit confirmation.
 - Additional confirmation for orders exceeding ₹2,000.
 - Order placement, tracking and cancellation.
@@ -382,6 +415,14 @@ Twiggy Genie is deployed on AWS EC2 and is publicly accessible.
 
 `http://3.110.194.76`
 
+### Public FastAPI API
+
+`http://3.110.194.76/api/`
+
+The evaluation-user token endpoint is:
+
+`POST http://3.110.194.76/api/eval/token`
+
 ### Public MCP Endpoint
 
 `http://3.110.194.76/mcp`
@@ -418,6 +459,8 @@ The following external deployment checks were completed:
 - All eight MCP tools were discovered through the public endpoint.
 
 **HTTPS status:** The current deployment uses HTTP. HTTPS configuration with a valid SSL certificate is still pending.
+
+**Deployment note:** The public API and MCP endpoints are exposed through Nginx on the same EC2 host as the Streamlit application. Do not send real payment details or other sensitive personal information to this HTTP-only deployment.
 
 ---
 
