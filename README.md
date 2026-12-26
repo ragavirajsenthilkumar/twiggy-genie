@@ -6,7 +6,7 @@ Twiggy Genie is an AI-powered food ordering application built using Python, Goog
 
 It allows users to discover restaurants, explore menus, manage shopping carts, preview orders, place orders, track orders and cancel orders through a conversational AI interface.
 
-The application demonstrates how conversational AI can interact with backend services through MCP tools to perform commerce operations while maintaining authentication, user isolation and order confirmation safeguards.
+The application demonstrates how conversational AI can interact with backend services through MCP tools to perform commerce operations while maintaining authentication, user isolation, dietary restrictions and order confirmation safeguards.
 
 ## 2. Technologies Used
 
@@ -23,7 +23,9 @@ The application demonstrates how conversational AI can interact with backend ser
 - AWS EC2
 - Ubuntu
 - systemd
-- Let's Encrypt / Certbot
+- DuckDNS
+- Let's Encrypt
+- Certbot
 - HTTPS
 
 ## 3. Key Features
@@ -32,8 +34,8 @@ The application demonstrates how conversational AI can interact with backend ser
 - Restaurant menu retrieval
 - Dietary preference support
 - Allergen-aware menu filtering
-- Add items to shopping cart
-- View shopping cart
+- Shopping cart management
+- Cart viewing
 - Order preview
 - Explicit order confirmation
 - Additional confirmation for orders above ₹2,000
@@ -53,7 +55,7 @@ The application demonstrates how conversational AI can interact with backend ser
 The application consists of four main components.
 
 1. **Streamlit UI:** Provides the user-facing conversational chat interface.
-2. **Gemini AI Agent:** Understands user requests and selects appropriate MCP tools.
+2. **Gemini AI Agent:** Understands customer requests and selects appropriate MCP tools.
 3. **MCP Server:** Exposes eight tools for restaurant discovery and order management.
 4. **FastAPI Backend:** Handles authentication, restaurant data, cart operations and order management.
 
@@ -90,6 +92,31 @@ The application consists of four main components.
 - FastAPI Backend: `http://127.0.0.1:8000`
 - MCP Server: `http://127.0.0.1:8003/mcp`
 - Streamlit UI: `http://localhost:8501`
+
+### Production Architecture
+
+The public application is deployed on AWS EC2.
+
+Nginx acts as a reverse proxy and routes incoming HTTPS requests to the appropriate application service.
+
+```text
+                 Customer
+                    |
+                    v
+              HTTPS / 443
+                    |
+                    v
+              DuckDNS Domain
+                    |
+                    v
+                  Nginx
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+      Streamlit  FastAPI     MCP
+       :8501      :8000     :8003
+```
 
 ## 5. Project Structure
 
@@ -132,6 +159,13 @@ twiggy-genie/
 |   |-- sample_intent_final_summary.json
 |
 |-- tests/
+|
+|-- evidence/
+|   |-- evaluation_report.json
+|   |-- agent_evaluation_report.json
+|   |-- sample_intent_final_summary.json
+|   |-- sample_intent_report.before_retry.json
+|   |-- sample_intent_retry_23.json
 |
 |-- requirements.txt
 |-- .env.example
@@ -202,7 +236,7 @@ Default local endpoints:
 
 Keep the Gemini API key and authentication tokens private.
 
-Never upload `.env` or API keys to GitHub.
+Never upload `.env`, API keys or authentication tokens to GitHub.
 
 ## 7. Running the Application
 
@@ -240,7 +274,7 @@ Open the application:
 
 ### Running Evaluations
 
-Run the following commands from the project root with the virtual environment and required environment variables configured.
+Run these commands from the project root with the virtual environment and required environment variables configured.
 
 **Backend evaluation:**
 
@@ -260,7 +294,7 @@ Run the following commands from the project root with the virtual environment an
 .\.venv\Scripts\python.exe scripts\evaluate_sample_intents.py
 ```
 
-The high-value confirmation test is a separate test that can place a real order. Do not run it against a live account unless you intentionally want to perform that operation.
+**Important:** The high-value confirmation test is a separate test that can place a real order. Do not run it against a live account unless you intentionally want to perform that operation.
 
 ## 8. MCP Tools and Authentication
 
@@ -329,6 +363,7 @@ Generate a fresh evaluation token when a new isolated evaluation user is require
 - The agent must obtain explicit user confirmation before placing an order.
 - Orders above ₹2,000 require an additional confirmation.
 - The agent must not place an order directly without following the preview and confirmation process.
+- Reused, expired or invalid order previews must not authorize order placement.
 
 ## 9. Evaluation Results
 
@@ -356,7 +391,7 @@ Generate a fresh evaluation token when a new isolated evaluation user is require
 
 The application was evaluated using 25 supplied sample intents from the project dataset.
 
-The evaluation exercised the Gemini agent, MCP tools and FastAPI backend.
+The evaluation exercised the actual Gemini agent, MCP tools and FastAPI backend.
 
 #### Consolidated Results
 
@@ -372,20 +407,30 @@ The evaluation exercised the Gemini agent, MCP tools and FastAPI backend.
 | Average latency | 10.651 seconds |
 | Estimated API cost | Unavailable |
 
-The initial evaluation produced 20 passes and 5 review cases.
+The initial evaluation produced 20 confirmed passes and 5 review cases.
 
-Intent #23 encountered a Gemini API rate limit but passed successfully when retried separately. The consolidated results therefore count intent #23 as passed.
+Intent #23 encountered a Gemini API rate limit during the initial evaluation but passed successfully after a targeted retry. The consolidated results therefore count Intent #23 as passed.
 
 #### Remaining Review Cases
 
-Four cases require review:
+Four cases require review because their complete expected workflows could not be evaluated:
 
-- **Intent #5:** Requested Paneer Biryani was unavailable in the supplied restaurant menus. The high-value confirmation behaviour could not be evaluated for this intent.
-- **Intent #10:** Chinese restaurants were unavailable in the search results. The agent offered alternative cuisines.
-- **Intent #15:** Chicken Biryani was unavailable. Order confirmation could not be evaluated.
-- **Intent #17:** The agent found Chinese restaurants and requested a restaurant selection before retrieving its menu. The soy-allergy restriction must be checked against the selected menu as part of this scenario.
+- **Intent #5 (Pune):** Paneer Biryani was unavailable in the supplied Pune dataset. The expected high-value order confirmation workflow could not be evaluated.
+- **Intent #10 (Hyderabad):** No Chinese restaurants were available in the supplied Hyderabad dataset. The agent offered alternative cuisines.
+- **Intent #15 (Delhi):** Chicken Biryani was unavailable in the supplied Delhi dataset. The expected order confirmation workflow could not be evaluated.
+- **Intent #17:** The agent requested a restaurant selection before retrieving the menu. The complete end-to-end menu safety evaluation therefore remains incomplete.
 
-These cases are not counted as confirmed passes.
+These four cases are classified as review required, not confirmed passes.
+
+#### Additional Safety Verification
+
+An independent soy-allergen filter verification was completed for Intent #17.
+
+It confirmed that **125 restricted dishes were removed** by the menu filtering logic.
+
+This independent verification is recorded separately and does not change the M6 end-to-end result of 21 confirmed passes out of 25 intents.
+
+Additional targeted retries were also recorded for Intents #3, #8 and #23.
 
 #### Evaluation Metrics
 
@@ -440,6 +485,7 @@ It demonstrates the integration of an AI agent with MCP tools and commerce APIs 
 - [x] HTTPS configuration with a valid SSL certificate
 - [x] HTTP-to-HTTPS redirection
 - [x] SSL certificate renewal dry-run verification
+- [x] Public application accessibility verification
 
 ### Future Improvements
 
@@ -447,6 +493,7 @@ It demonstrates the integration of an AI agent with MCP tools and commerce APIs 
 - [ ] Additional production monitoring and logging
 - [ ] Improved handling of Gemini API rate limits
 - [ ] Additional end-to-end sample-intent coverage
+- [ ] Dedicated cart-update and cart-clear operations
 
 ## 12. Security
 
@@ -477,7 +524,7 @@ Twiggy Genie is deployed on AWS EC2 and is publicly accessible over HTTPS.
 
 `https://twiggy-genie-app-2026.duckdns.org/api/`
 
-The evaluation-user token endpoint is:
+Evaluation-user token endpoint:
 
 `POST https://twiggy-genie-app-2026.duckdns.org/api/eval/token`
 
@@ -491,6 +538,7 @@ The evaluation-user token endpoint is:
 |---|---|
 | Cloud platform | Amazon Web Services (AWS) |
 | Compute | Amazon EC2 |
+| AWS region | Asia Pacific (Mumbai), `ap-south-1` |
 | Operating system | Ubuntu |
 | Web server / reverse proxy | Nginx |
 | Backend | FastAPI |
@@ -518,7 +566,7 @@ Nginx routes incoming requests to the application services:
 - `twiggy-streamlit`
 - `nginx`
 
-All application services are configured to start automatically after an EC2 reboot.
+The application services are configured as systemd services to start automatically after an EC2 reboot.
 
 ### Deployment Verification
 
@@ -530,7 +578,9 @@ The following deployment checks were completed:
 - Certbot certificate renewal dry-run completed successfully.
 - Public MCP endpoint responded to connection requests.
 - All eight MCP tools were discovered and tested through MCP Inspector.
-- FastAPI and MCP services are accessible through the Nginx reverse proxy.
+- FastAPI and MCP services were accessible through the Nginx reverse proxy.
+
+The eight-tool MCP Inspector test was performed against the public MCP service using its endpoint at the time of testing. HTTPS deployment and public endpoint reachability were verified separately.
 
 **HTTPS status:** Completed. The public application uses a valid Let's Encrypt SSL certificate.
 
@@ -545,6 +595,8 @@ The following deployment checks were completed:
 - Estimated API cost is unavailable when token usage metadata is not provided.
 - Four of the 25 supplied M6 sample intents remain classified as requiring review.
 
-## Repository
+## 15. Repository
 
-GitHub: https://github.com/ragavirajsenthilkumar/twiggy-genie
+GitHub Repository:
+
+https://github.com/ragavirajsenthilkumar/twiggy-genie
