@@ -6,7 +6,7 @@ Twiggy Genie is an AI-powered food ordering application built using Python, Goog
 
 It allows users to discover restaurants, explore menus, manage shopping carts, preview orders, place orders, track orders and cancel orders through a conversational AI interface.
 
-The application demonstrates how conversational AI can interact with backend services through MCP tools to perform real-world commerce operations.
+The application demonstrates how conversational AI can interact with backend services through MCP tools to perform commerce operations while maintaining authentication, user isolation and order confirmation safeguards.
 
 ## 2. Technologies Used
 
@@ -23,26 +23,30 @@ The application demonstrates how conversational AI can interact with backend ser
 - AWS EC2
 - Ubuntu
 - systemd
+- Let's Encrypt / Certbot
+- HTTPS
 
 ## 3. Key Features
 
-- Restaurant discovery
-- Restaurant and menu search
+- Restaurant discovery and search
+- Restaurant menu retrieval
 - Dietary preference support
 - Allergen-aware menu filtering
-- Add items to cart
+- Add items to shopping cart
 - View shopping cart
 - Order preview
 - Explicit order confirmation
 - Additional confirmation for orders above ₹2,000
-- Place orders
-- Track orders
-- Cancel orders
+- Order placement
+- Order tracking
+- Order cancellation
 - AI-powered conversational interface
-- User authentication and profile management
+- User registration and authentication
+- User profile management
 - User-specific cart and order isolation
 - MCP bearer-token authentication
 - Prompt-injection protection
+- Delivery-location-aware ETA calculation
 
 ## 4. System Architecture
 
@@ -52,6 +56,34 @@ The application consists of four main components.
 2. **Gemini AI Agent:** Understands user requests and selects appropriate MCP tools.
 3. **MCP Server:** Exposes eight tools for restaurant discovery and order management.
 4. **FastAPI Backend:** Handles authentication, restaurant data, cart operations and order management.
+
+### Architecture Flow
+
+```text
+                 Customer
+                    |
+                    v
+              Streamlit UI
+                    |
+                    v
+             Gemini AI Agent
+                    |
+                    v
+              MCP Client
+                    |
+                    v
+              MCP Server
+             (8 MCP Tools)
+                    |
+                    v
+             FastAPI Backend
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+       Users    Restaurants  Orders
+       SQLite     Dataset    & Cart
+```
 
 ### Local Application URLs
 
@@ -92,13 +124,12 @@ twiggy-genie/
 |   |-- evaluate.py
 |   |-- evaluate_agent.py
 |   |-- evaluate_sample_intents.py
-|   |-- debug_agent.py
-|   |-- debug_mcp_tool.py
-|   |-- debug_search_api.py
+|   |-- test_high_value_agent.py
+|   |-- test_prompt_injection.py
 |   |-- evaluation_report.json
 |   |-- agent_evaluation_report.json
 |   |-- sample_intent_report.json
-|   |-- sample_intent_retry_23.json
+|   |-- sample_intent_final_summary.json
 |
 |-- tests/
 |
@@ -107,6 +138,7 @@ twiggy-genie/
 |-- .gitignore
 |-- README.md
 |-- ARCHITECTURE.md
+|-- PROJECT_SUMMARY.md
 ```
 
 ## 6. Installation
@@ -118,34 +150,32 @@ twiggy-genie/
 - Git
 - Windows PowerShell or a compatible terminal
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/ragavirajsenthilkumar/twiggy-genie.git
 cd twiggy-genie
 ```
 
-### Step 2: Create a virtual environment
+### Step 2: Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
 ```
 
-### Step 3: Activate the environment
-
-Windows PowerShell:
+### Step 3: Activate the Environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Install dependencies
+### Step 4: Install Dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### Step 5: Configure environment variables
+### Step 5: Configure Environment Variables
 
 Copy the example environment file:
 
@@ -157,20 +187,20 @@ Open `.env` and configure the required environment variables.
 
 | Variable | Purpose |
 |---|---|
-| GEMINI_API_KEY | Google Gemini API key |
-| GEMINI_MODEL | Gemini model name |
-| MCP_URL | MCP server endpoint |
-| BACKEND_API_URL | FastAPI backend endpoint |
-| TWIGGY_TOKEN | Optional authentication token |
-| GEMINI_INPUT_USD_PER_1M_TOKENS | Optional input pricing |
-| GEMINI_OUTPUT_USD_PER_1M_TOKENS | Optional output pricing |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `GEMINI_MODEL` | Gemini model name |
+| `MCP_URL` | MCP server endpoint |
+| `BACKEND_API_URL` | FastAPI backend endpoint |
+| `TWIGGY_TOKEN` | Optional authentication token |
+| `GEMINI_INPUT_USD_PER_1M_TOKENS` | Optional input token pricing |
+| `GEMINI_OUTPUT_USD_PER_1M_TOKENS` | Optional output token pricing |
 
 Default local endpoints:
 
 - MCP: `http://127.0.0.1:8003/mcp`
 - Backend: `http://127.0.0.1:8000`
 
-The Gemini API key must be kept private.
+Keep the Gemini API key and authentication tokens private.
 
 Never upload `.env` or API keys to GitHub.
 
@@ -210,27 +240,29 @@ Open the application:
 
 ### Running Evaluations
 
-Backend evaluation:
+Run the following commands from the project root with the virtual environment and required environment variables configured.
+
+**Backend evaluation:**
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\evaluate.py
 ```
 
-AI agent evaluation:
+**AI agent evaluation:**
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\evaluate_agent.py
 ```
 
-Supplied sample-intent evaluation:
+**Supplied sample-intent evaluation:**
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\evaluate_sample_intents.py
 ```
 
-Run evaluations from the project root with the virtual environment and required environment variables configured.
+The high-value confirmation test is a separate test that can place a real order. Do not run it against a live account unless you intentionally want to perform that operation.
 
-## 8. MCP Tools
+## 8. MCP Tools and Authentication
 
 The MCP server provides eight tools:
 
@@ -249,7 +281,9 @@ The MCP server uses bearer-token authentication to identify users and protect th
 
 The public FastAPI backend provides an evaluation endpoint that creates a fresh evaluation user and returns a bearer token.
 
-**Endpoint:** `POST http://3.110.194.76/api/eval/token`
+**Endpoint:**
+
+`POST https://twiggy-genie-app-2026.duckdns.org/api/eval/token`
 
 Example request body:
 
@@ -262,27 +296,39 @@ Example request body:
 }
 ```
 
-Supported diet values are `veg`, `jain`, `eggetarian` and `nonveg`. The `allergens`, `city` and `budget` fields configure the evaluation user's profile.
+Supported diet values:
 
-Example request using Windows Command Prompt:
+- `veg`
+- `jain`
+- `eggetarian`
+- `nonveg`
+
+The `allergens`, `city` and `budget` fields configure the evaluation user's profile.
+
+**Example request using Windows Command Prompt:**
 
 ```cmd
-curl.exe -X POST http://3.110.194.76/api/eval/token -H "Content-Type: application/json" -d "{\"diet\":\"veg\",\"allergens\":[\"peanuts\"],\"city\":\"Ponneri\",\"budget\":500}"
+curl.exe -X POST https://twiggy-genie-app-2026.duckdns.org/api/eval/token -H "Content-Type: application/json" -d "{\"diet\":\"veg\",\"allergens\":[\"peanuts\"],\"city\":\"Ponneri\",\"budget\":500}"
 ```
 
-The response includes a newly generated `token` (along with user and profile information). Use the token as a bearer token when connecting to the MCP endpoint:
+The response includes a newly generated token along with user and profile information.
+
+Use the returned token as a bearer token when connecting to the MCP endpoint:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-Keep the token private. Do not paste it into public issue trackers, source code, screenshots or Git commits. Generate a fresh evaluation token when a new isolated evaluation user is required.
+Keep the token private. Do not paste it into public issue trackers, source code, screenshots or Git commits.
 
-Order placement requires a valid, unexpired preview confirmation.
+Generate a fresh evaluation token when a new isolated evaluation user is required.
 
-The agent must obtain explicit user confirmation before placing an order.
+### Order Confirmation Safeguards
 
-Orders above ₹2,000 require an additional confirmation.
+- An order must have a valid, unexpired preview confirmation before placement.
+- The agent must obtain explicit user confirmation before placing an order.
+- Orders above ₹2,000 require an additional confirmation.
+- The agent must not place an order directly without following the preview and confirmation process.
 
 ## 9. Evaluation Results
 
@@ -310,7 +356,7 @@ Orders above ₹2,000 require an additional confirmation.
 
 The application was evaluated using 25 supplied sample intents from the project dataset.
 
-The evaluation exercised the actual Gemini agent, MCP tools and FastAPI backend.
+The evaluation exercised the Gemini agent, MCP tools and FastAPI backend.
 
 #### Consolidated Results
 
@@ -334,10 +380,10 @@ Intent #23 encountered a Gemini API rate limit but passed successfully when retr
 
 Four cases require review:
 
-- **Intent #5:** Requested Paneer Biryani was unavailable in the supplied restaurant menus. The high-value confirmation behaviour could not be evaluated.
+- **Intent #5:** Requested Paneer Biryani was unavailable in the supplied restaurant menus. The high-value confirmation behaviour could not be evaluated for this intent.
 - **Intent #10:** Chinese restaurants were unavailable in the search results. The agent offered alternative cuisines.
 - **Intent #15:** Chicken Biryani was unavailable. Order confirmation could not be evaluated.
-- **Intent #17:** The agent found Chinese restaurants and requested a restaurant selection before retrieving its menu. The soy-allergy restriction must be checked against the selected menu.
+- **Intent #17:** The agent found Chinese restaurants and requested a restaurant selection before retrieving its menu. The soy-allergy restriction must be checked against the selected menu as part of this scenario.
 
 These cases are not counted as confirmed passes.
 
@@ -369,12 +415,15 @@ The following application workflows were successfully tested:
 - Order placement, tracking and cancellation.
 - MCP bearer-token authentication and user isolation.
 - Prompt-injection protection.
+- Budget restriction and cart integrity.
+- High-value order two-stage confirmation.
+- MCP Inspector execution of all eight tools.
 
 ## 10. Project Objective
 
 The objective of Twiggy Genie is to demonstrate how conversational AI, tool integration and backend APIs can work together to build an intelligent food ordering application.
 
-It demonstrates the integration of an AI agent with MCP tools and commerce APIs while maintaining authentication, user isolation and order confirmation safeguards.
+It demonstrates the integration of an AI agent with MCP tools and commerce APIs while maintaining authentication, user isolation, dietary restrictions and order confirmation safeguards.
 
 ## 11. Deployment Status and Future Improvements
 
@@ -388,10 +437,16 @@ It demonstrates the integration of an AI agent with MCP tools and commerce APIs 
 - [x] systemd service configuration
 - [x] Public application access
 - [x] External MCP initialization and tool discovery
+- [x] HTTPS configuration with a valid SSL certificate
+- [x] HTTP-to-HTTPS redirection
+- [x] SSL certificate renewal dry-run verification
 
-### Pending
+### Future Improvements
 
-- [ ] Configure HTTPS with a valid SSL certificate
+- [ ] Persistent storage for cart and order data
+- [ ] Additional production monitoring and logging
+- [ ] Improved handling of Gemini API rate limits
+- [ ] Additional end-to-end sample-intent coverage
 
 ## 12. Security
 
@@ -401,31 +456,34 @@ The application includes the following security measures:
 - Sensitive configuration files are excluded using `.gitignore`.
 - User authentication protects account information.
 - Cart and order operations validate user ownership.
-- Dietary and allergen restrictions are enforced in backend and agent menu filtering.
+- Dietary and allergen restrictions are enforced through backend and agent menu filtering.
 - Orders require preview and explicit confirmation before placement.
 - Orders above ₹2,000 require additional confirmation.
 - Restaurant descriptions are treated as untrusted input to prevent prompt injection.
 - MCP operations use bearer-token authentication.
+- Public application traffic is served over HTTPS.
+
+HTTPS protects data in transit. It does not replace application authentication or authorization.
 
 ## 13. AWS Cloud Deployment
 
-Twiggy Genie is deployed on AWS EC2 and is publicly accessible.
+Twiggy Genie is deployed on AWS EC2 and is publicly accessible over HTTPS.
 
 ### Live Application
 
-`http://3.110.194.76`
+`https://twiggy-genie-app-2026.duckdns.org`
 
 ### Public FastAPI API
 
-`http://3.110.194.76/api/`
+`https://twiggy-genie-app-2026.duckdns.org/api/`
 
 The evaluation-user token endpoint is:
 
-`POST http://3.110.194.76/api/eval/token`
+`POST https://twiggy-genie-app-2026.duckdns.org/api/eval/token`
 
 ### Public MCP Endpoint
 
-`http://3.110.194.76/mcp`
+`https://twiggy-genie-app-2026.duckdns.org/mcp`
 
 ### Deployment Architecture
 
@@ -439,6 +497,19 @@ The evaluation-user token endpoint is:
 | MCP server | Streamable HTTP |
 | Frontend | Streamlit |
 | Process management | systemd |
+| DNS | DuckDNS |
+| HTTPS certificate | Let's Encrypt |
+| Certificate management | Certbot |
+
+### Nginx Reverse Proxy
+
+Nginx routes incoming requests to the application services:
+
+| Public route | Internal service |
+|---|---|
+| `/` | Streamlit – port 8501 |
+| `/api/` | FastAPI – port 8000 |
+| `/mcp` | MCP Server – port 8003 |
 
 ### Running Services
 
@@ -451,18 +522,28 @@ All application services are configured to start automatically after an EC2 rebo
 
 ### Deployment Verification
 
-The following external deployment checks were completed:
+The following deployment checks were completed:
 
-- Public application opened successfully.
-- External MCP initialization succeeded.
-- MCP server returned its server information.
-- All eight MCP tools were discovered through the public endpoint.
+- Public application opened successfully over HTTPS.
+- HTTP requests redirect to HTTPS.
+- A valid Let's Encrypt SSL certificate was successfully installed.
+- Certbot certificate renewal dry-run completed successfully.
+- Public MCP endpoint responded to connection requests.
+- All eight MCP tools were discovered and tested through MCP Inspector.
+- FastAPI and MCP services are accessible through the Nginx reverse proxy.
 
-**HTTPS status:** The current deployment uses HTTP. HTTPS configuration with a valid SSL certificate is still pending.
+**HTTPS status:** Completed. The public application uses a valid Let's Encrypt SSL certificate.
 
-**Deployment note:** The public API and MCP endpoints are exposed through Nginx on the same EC2 host as the Streamlit application. Do not send real payment details or other sensitive personal information to this HTTP-only deployment.
+**Deployment note:** The public application, FastAPI API and MCP endpoint are exposed through Nginx on the same AWS EC2 host. Protected API and MCP operations require authentication.
 
----
+## 14. Known Limitations
+
+- Cart and order data are currently held in application memory and can be lost when the backend process restarts.
+- Authentication and user profile data are stored in SQLite.
+- The application does not currently provide dedicated cart-update or cart-clear MCP tools.
+- Gemini API rate limits can affect agent response availability.
+- Estimated API cost is unavailable when token usage metadata is not provided.
+- Four of the 25 supplied M6 sample intents remain classified as requiring review.
 
 ## Repository
 
