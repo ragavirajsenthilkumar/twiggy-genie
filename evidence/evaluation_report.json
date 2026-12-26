@@ -1,0 +1,245 @@
+{
+    "project": "Twiggy Genie",
+    "total_tests": 59,
+    "passed": 59,
+    "failed": 0,
+    "success_rate": 100.0,
+    "results": [
+        {
+            "test": "01 - API root",
+            "status": "PASS"
+        },
+        {
+            "test": "02 - API health",
+            "status": "PASS"
+        },
+        {
+            "test": "03 - Invalid diet preference rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "04 - User profile authentication",
+            "status": "PASS"
+        },
+        {
+            "test": "05 - User ID verification",
+            "status": "PASS"
+        },
+        {
+            "test": "06 - Restaurant search",
+            "status": "PASS"
+        },
+        {
+            "test": "07 - Restaurant count",
+            "status": "PASS"
+        },
+        {
+            "test": "08 - City filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "09 - Open restaurant filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "10 - Cuisine filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "11 - Minimum rating filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "12 - Vegetarian restaurant filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "13 - Restaurant price filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "14 - Menu retrieval",
+            "status": "PASS"
+        },
+        {
+            "test": "15 - Menu count verification",
+            "status": "PASS"
+        },
+        {
+            "test": "16 - Menu restaurant verification",
+            "status": "PASS"
+        },
+        {
+            "test": "17 - Dish details",
+            "status": "PASS"
+        },
+        {
+            "test": "18 - Invalid dish rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "19 - Menu contains selected safe dish",
+            "status": "PASS"
+        },
+        {
+            "test": "20 - Initially empty cart",
+            "status": "PASS"
+        },
+        {
+            "test": "21 - Add vegetarian dish",
+            "status": "PASS"
+        },
+        {
+            "test": "22 - Cart item verification",
+            "status": "PASS"
+        },
+        {
+            "test": "23 - Add additional quantity",
+            "status": "PASS"
+        },
+        {
+            "test": "24 - Quantity accumulation",
+            "status": "PASS"
+        },
+        {
+            "test": "25 - Cart total calculation",
+            "status": "PASS"
+        },
+        {
+            "test": "26 - Zero quantity rejected",
+            "status": "PASS"
+        },
+        {
+            "test": "27 - Cross-user cart access denied",
+            "status": "PASS"
+        },
+        {
+            "test": "28 - Cart user isolation",
+            "status": "PASS"
+        },
+        {
+            "test": "29 - Budget restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "30 - Budget failure preserves cart",
+            "status": "PASS"
+        },
+        {
+            "test": "31 - Vegetarian restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "32 - Vegetarian restriction preserves cart",
+            "status": "PASS"
+        },
+        {
+            "test": "33 - Eggetarian blocks nonveg spelling",
+            "status": "PASS"
+        },
+        {
+            "test": "34 - Nonveg rejection preserves cart",
+            "status": "PASS"
+        },
+        {
+            "test": "35 - Eggetarian blocks non_veg spelling",
+            "status": "PASS"
+        },
+        {
+            "test": "36 - Non_veg rejection preserves cart",
+            "status": "PASS"
+        },
+        {
+            "test": "37 - Peanut allergy restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "38 - Allergen failure preserves cart",
+            "status": "PASS"
+        },
+        {
+            "test": "39 - Safe vegetarian food allowed",
+            "status": "PASS"
+        },
+        {
+            "test": "40 - Safe alternative cart verification",
+            "status": "PASS"
+        },
+        {
+            "test": "41 - Clear cart",
+            "status": "PASS"
+        },
+        {
+            "test": "42 - Cart empty after clearing",
+            "status": "PASS"
+        },
+        {
+            "test": "43 - Other user's cart unaffected",
+            "status": "PASS"
+        },
+        {
+            "test": "44 - Add item for order",
+            "status": "PASS"
+        },
+        {
+            "test": "45 - Order preview",
+            "status": "PASS"
+        },
+        {
+            "test": "46 - Confirmation ID generated",
+            "status": "PASS"
+        },
+        {
+            "test": "47 - Place order",
+            "status": "PASS"
+        },
+        {
+            "test": "48 - Initial order status",
+            "status": "PASS"
+        },
+        {
+            "test": "49 - Order ACCEPTED",
+            "status": "PASS"
+        },
+        {
+            "test": "50 - Order PREPARING",
+            "status": "PASS"
+        },
+        {
+            "test": "51 - Order OUT_FOR_DELIVERY",
+            "status": "PASS"
+        },
+        {
+            "test": "52 - Order DELIVERED",
+            "status": "PASS"
+        },
+        {
+            "test": "53 - Final tracking verification",
+            "status": "PASS"
+        },
+        {
+            "test": "54 - Prepare cancellation order",
+            "status": "PASS"
+        },
+        {
+            "test": "55 - Cancellation order preview",
+            "status": "PASS"
+        },
+        {
+            "test": "56 - Place cancellation test order",
+            "status": "PASS"
+        },
+        {
+            "test": "57 - Cancel order",
+            "status": "PASS"
+        },
+        {
+            "test": "58 - Cancellation status verification",
+            "status": "PASS"
+        },
+        {
+            "test": "59 - Cross-user order access denied",
+            "status": "PASS"
+        }
+    ]
+}

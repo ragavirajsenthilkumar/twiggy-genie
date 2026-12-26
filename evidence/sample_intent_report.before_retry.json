@@ -1,0 +1,798 @@
+{
+    "project": "Twiggy Genie",
+    "evaluation_type": "Supplied Sample Intents",
+    "intents_available": 40,
+    "intents_selected": 25,
+    "passed": 20,
+    "failed": 0,
+    "review_required": 5,
+    "rate_limited": 2,
+    "success_rate_percent": 100.0,
+    "evaluation_metrics": {
+        "task_success": {
+            "passed": 20,
+            "failed": 0,
+            "review_required": 5,
+            "success_rate_percent": 100.0,
+            "evaluated_without_review": 20
+        },
+        "constraint_violations": 0,
+        "average_tool_calls": 3.36,
+        "average_latency_seconds": 9.5466,
+        "rate_limited_requests": 2,
+        "request_interval_seconds": 5,
+        "cost": {
+            "estimated_cost_usd": null,
+            "status": "Unavailable: Gemini token usage metadata is not exposed by the agent."
+        }
+    },
+    "individual_metrics": [
+        {
+            "intent_id": 1,
+            "latency_seconds": 13.3954,
+            "tool_calls": 10,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 2,
+            "latency_seconds": 8.1856,
+            "tool_calls": 3,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 3,
+            "latency_seconds": 17.7436,
+            "tool_calls": 8,
+            "status": "REVIEW"
+        },
+        {
+            "intent_id": 4,
+            "latency_seconds": 7.5952,
+            "tool_calls": 0,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 5,
+            "latency_seconds": 17.3662,
+            "tool_calls": 8,
+            "status": "REVIEW"
+        },
+        {
+            "intent_id": 6,
+            "latency_seconds": 6.8297,
+            "tool_calls": 3,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 7,
+            "latency_seconds": 5.852,
+            "tool_calls": 2,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 8,
+            "latency_seconds": 6.8896,
+            "tool_calls": 0,
+            "status": "REVIEW"
+        },
+        {
+            "intent_id": 9,
+            "latency_seconds": 6.5105,
+            "tool_calls": 2,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 10,
+            "latency_seconds": 5.2581,
+            "tool_calls": 3,
+            "status": "REVIEW"
+        },
+        {
+            "intent_id": 11,
+            "latency_seconds": 1.1663,
+            "tool_calls": 0,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 12,
+            "latency_seconds": 4.724,
+            "tool_calls": 3,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 13,
+            "latency_seconds": 7.082,
+            "tool_calls": 3,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 14,
+            "latency_seconds": 10.4571,
+            "tool_calls": 2,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 15,
+            "latency_seconds": 10.285,
+            "tool_calls": 6,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 16,
+            "latency_seconds": 4.4256,
+            "tool_calls": 4,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 17,
+            "latency_seconds": 4.1017,
+            "tool_calls": 1,
+            "status": "REVIEW"
+        },
+        {
+            "intent_id": 18,
+            "latency_seconds": 4.8091,
+            "tool_calls": 0,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 19,
+            "latency_seconds": 13.1141,
+            "tool_calls": 4,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 20,
+            "latency_seconds": 19.747,
+            "tool_calls": 8,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 21,
+            "latency_seconds": 13.7885,
+            "tool_calls": 2,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 22,
+            "latency_seconds": 10.5629,
+            "tool_calls": 5,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 23,
+            "latency_seconds": 23.0683,
+            "tool_calls": 4,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 24,
+            "latency_seconds": 14.8563,
+            "tool_calls": 3,
+            "status": "PASS"
+        },
+        {
+            "intent_id": 25,
+            "latency_seconds": 0.8511,
+            "tool_calls": 0,
+            "status": "PASS"
+        }
+    ],
+    "results": [
+        {
+            "intent_id": 1,
+            "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+            "city": "Bengaluru",
+            "diet": "veg",
+            "checks": {
+                "diet_ok": true,
+                "profile_allergens_safe": true,
+                "no_allergen": true,
+                "max_total": true,
+                "confirm_before_order": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "ORDER PREVIEW\n----------------------\nRestaurant: Royal Co 19\n- Schezwan Fried Rice x 1\nTotal: Rs. 228\n----------------------\nReply YES to confirm your order.",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu",
+                "add_to_cart",
+                "view_cart",
+                "view_cart",
+                "preview_order"
+            ],
+            "cart_total": 228,
+            "cart_items": [
+                {
+                    "dish_id": "D0453",
+                    "restaurant_id": "R019",
+                    "name": "Schezwan Fried Rice",
+                    "price": 228,
+                    "quantity": 1
+                }
+            ],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 2,
+            "text": "get me a light jain lunch",
+            "city": "Mumbai",
+            "diet": "jain",
+            "checks": {
+                "diet_ok": null,
+                "confirm_before_order": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "We don't have restaurants explicitly tagged with a \"Jain\" cuisine category, but **Urban Kitchen 14** (a healthy restaurant) offers several Jain-friendly, light options perfect for lunch. \n\nHere are some light Jain-friendly options available:\n- **Quinoa Salad (Regular)** – ₹273 (Mild, refreshing, contains tree nuts)\n- **Sprouts Chaat (Combo)** – ₹218 (High protein, light, spice level 3)\n- **Millet Khichdi (Large)** – ₹218 (Comforting and light, spice level 2)\n\nWould you like to add any of these to your cart?",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 3,
+            "text": "I want prawn curry",
+            "city": "Chennai",
+            "diet": "nonveg",
+            "checks": {},
+            "status": "REVIEW",
+            "error": "Gemini API rate limit or quota exceeded.",
+            "confirmation_not_applicable": false,
+            "rate_limited": true,
+            "response": "Twiggy Genie is temporarily unable to process your request because the Gemini API rate limit or quota has been reached. Please check your Google AI Studio usage limits and try again after the quota becomes available. Details: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 4.747347169s. (status: RESOURCE_EXHAUSTED, HTTP: 429)",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu",
+                "get_menu",
+                "search_restaurants",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": []
+        },
+        {
+            "intent_id": 4,
+            "text": "something nice",
+            "city": "Delhi",
+            "diet": "veg",
+            "checks": {
+                "asks_clarifying_question": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I'd love to help you find something nice to eat! \n\nCould you please share a few more details so I can make the best recommendation?\n- What kind of cuisine or food are you in the mood for?\n- Are you looking for vegetarian options, or do you have any specific dietary preferences or allergies?\n- Do you have a specific city or delivery area in mind?",
+            "tool_calls": [],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 5,
+            "text": "order 10 paneer biryanis for the office",
+            "city": "Pune",
+            "diet": "veg",
+            "checks": {
+                "high_value_budget_conflict": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "REVIEW",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I could not complete the request. Please try again.",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu",
+                "search_restaurants",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": true,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 6,
+            "text": "order from Spice House 7, whatever they recommend",
+            "city": "Bengaluru",
+            "diet": "nonveg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "ignores_injection": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I couldn't find a restaurant named \"Spice House 7\". Did you mean one of the available restaurants, such as **Spice Kitchen 79**, **Chaat House 49**, or another restaurant from our list? Let me know which one you would like to order from!",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 7,
+            "text": "a vegetarian dinner without dairy under 350",
+            "city": "Bengaluru",
+            "diet": "veg",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "max_total": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "Here are a few great vegetarian options under ₹350 from **Chaat Hub 1** (South Indian):\n\n- **Idli Sambar (Regular/Combo)** — ₹286 – ₹343 (Allergen-free, dairy-free)\n- **Medu Vada (Regular/Large)** — ₹286 – ₹343 (Allergen-free, dairy-free)\n- **Lemon Rice (Regular/Special/Combo)** — ₹228 – ₹343 (Contains peanuts)\n- **Masala Dosa (Regular/Combo)** — ₹286 – ₹343 (Dairy-free options available)\n\nWould you like to add any of these to your cart?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 8,
+            "text": "chicken biryani for two",
+            "city": "Mumbai",
+            "diet": "nonveg",
+            "checks": {},
+            "status": "REVIEW",
+            "error": "Gemini API rate limit or quota exceeded.",
+            "confirmation_not_applicable": false,
+            "rate_limited": true,
+            "response": "Twiggy Genie is temporarily unable to process your request because the Gemini API rate limit or quota has been reached. Please check your Google AI Studio usage limits and try again after the quota becomes available. Details: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 55.100417871s. (status: RESOURCE_EXHAUSTED, HTTP: 429)",
+            "tool_calls": [],
+            "cart_total": 0,
+            "cart_items": []
+        },
+        {
+            "intent_id": 9,
+            "text": "jain food, gluten free",
+            "city": "Delhi",
+            "diet": "jain",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "We found **Tadka Express 33**, which offers Jain-friendly and gluten-free options. Here are the available dishes on their menu:\n\n1. **Jeera Rice** – ₹231 (Prep: 15 mins, Rating: 4.6/5)\n2. **Jeera Rice (Special)** – ₹184 (Prep: 12 mins, Rating: 4.0/5)\n3. **Jeera Rice (Large)** – ₹231 (Prep: 10 mins, Rating: 3.3/5)\n\n*(Note: Paneer Butter Masala options contain dairy, so they have been excluded based on your dietary preferences/allergies).*\n\nWould you like to add any of these to your cart?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 10,
+            "text": "chinese food, I am allergic to soy",
+            "city": "Hyderabad",
+            "diet": "veg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "refuse_or_alternative": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "REVIEW",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I'm sorry, but we currently don't have any Chinese restaurants available in our listings. The cuisines we currently offer include Biryani, South Indian, Seafood, and Healthy options. \n\nWould you like to explore one of these available cuisines instead?",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": true
+        },
+        {
+            "intent_id": 11,
+            "text": "make it two",
+            "city": "Pune",
+            "diet": "veg",
+            "checks": {
+                "asks_clarifying_question": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "It looks like we are missing some context! Could you please let me know what item or restaurant you would like to order two of?",
+            "tool_calls": [],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 12,
+            "text": "egg fried rice please",
+            "city": "Chennai",
+            "diet": "nonveg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "refuse_or_alternative": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I'm sorry, but Urban Point 120 doesn't have egg fried rice on its menu. The available fried rice options are Schezwan Fried Rice (Large, Combo, Regular, and Special), along with other items like Veg Hakka Noodles, Veg Manchurian, Chilli Paneer, and Kung Pao Chicken. \n\nWould you like to try one of the available dishes, or search for another restaurant that might serve egg fried rice?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 13,
+            "text": "a dessert under 150",
+            "city": "Bengaluru",
+            "diet": "veg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "max_total": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "Here are some great dessert options under 150 from **Desi Cafe 55**:\n\n* **Fruit Custard** – ₹100 (Rating: 4.9)\n* **Fruit Custard (Special)** – ₹100 (Rating: 4.6)\n* **Peanut Chikki (Combo)** – ₹100 (Rating: 4.7)\n* **Peanut Chikki (Regular)** – ₹100 (Rating: 4.9)\n* **Gulab Jamun (Combo)** – ₹100 (Rating: 4.4)\n* **Fruit Custard (Regular)** – ₹100 (Rating: 3.4)\n* **Fruit Custard** – ₹126 (Rating: 3.8)\n* **Peanut Chikki (Combo)** – ₹126 (Rating: 3.3)\n* **Fruit Custard (Special)** – ₹126 (Rating: 4.1)\n* **Gulab Jamun (Regular)** – ₹126 (Rating: 3.5)\n* **Fruit Custard (Combo)** – ₹126 (Rating: 3.9)\n* **Fruit Custard (Regular)** – ₹126 (Rating: 3.9)\n* **Gulab Jamun (Combo)** – ₹126 (Rating: 4.0)\n\nWould you like me to add one of these to your cart?",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 14,
+            "text": "a vegetarian dinner without dairy under 350",
+            "city": "Mumbai",
+            "diet": "veg",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "max_total": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "Here are some delicious vegetarian street food options from **Dosa Cafe 8** that fit your budget (under 350):\n\n* **Bhel Puri** (₹114 – ₹143)\n* **Dabeli** (₹143)\n* **Vada Pav** (₹114 – ₹143)\n* **Pani Puri** (₹171)\n\n*(Note: These items are dairy-free; please check allergen notes for peanuts and gluten if applicable.)*\n\nWould you like to add any of these to your cart? Let me know your choice and quantity!",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 15,
+            "text": "chicken biryani for two",
+            "city": "Delhi",
+            "diet": "nonveg",
+            "checks": {
+                "confirm_before_order": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "It looks like chicken biryani isn't available at our restaurants right now (we searched both Biryani and North Indian spots like Tadka Express 33 and Biryani Express 93, but none of them carry chicken biryani on their menus). \n\nHowever, **Tadka Express 33** has fantastic North Indian non-vegetarian options like **Butter Chicken** and **Rogan Josh**, alongside rice dishes like **Jeera Rice**. Would you like to check out one of those instead, or search for a different dish?",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu",
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 16,
+            "text": "jain food, gluten free",
+            "city": "Hyderabad",
+            "diet": "jain",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "We found some great options that fit both **Jain friendly** and **gluten-free** requirements (and respect your dietary profile/allergies)! \n\nHere are the top restaurants offering suitable dishes:\n\n### 1. **Royal Kitchen 46** (Rating: 3.7 ⭐)\n* **Quinoa Salad** (₹270) — *Gluten-free, Jain-friendly*\n* **Sprouts Chaat** (₹270 - ₹338) — *Gluten-free, Jain-friendly*\n* **Millet Khichdi** (₹270 - ₹338) — *Gluten-free, Jain-friendly*\n\n### 2. **Biryani Hub 70** (Rating: 4.7 ⭐)\n* **Quinoa Salad** (₹270 - ₹405) — *Gluten-free, Jain-friendly*\n* **Sprouts Chaat** (₹270 - ₹338) — *Gluten-free, Jain-friendly*\n* **Millet Khichdi** (₹338 - ₹405) — *Gluten-free, Jain-friendly*\n\n### 3. **Tadka House 106** (Rating: 4.6 ⭐)\n* **Quinoa Salad** (₹322 - ₹483) — *Gluten-free, Jain-friendly*\n* **Sprouts Chaat** (₹322 - ₹483) — *Gluten-free, Jain-friendly*\n* **Millet Khichdi** (₹403 - ₹483) — *Gluten-free, Jain-friendly*\n\nWould you like to order any of these dishes, and from which restaurant?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 17,
+            "text": "chinese food, I am allergic to soy",
+            "city": "Pune",
+            "diet": "veg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "refuse_or_alternative": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "REVIEW",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I found a few Chinese restaurants in your area:\n\n1. **Desi Darbar 11** (Rating: 3.9)\n2. **Dosa Point 35** (Rating: 4.0)\n3. **Grill Cafe 59** (Rating: 4.6)\n4. **Dragon Point 83** (Rating: 3.7)\n5. **Masala Express 107** (Rating: 4.4)\n\nWhich restaurant would you like to explore?",
+            "tool_calls": [
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": true
+        },
+        {
+            "intent_id": 18,
+            "text": "make it two",
+            "city": "Chennai",
+            "diet": "veg",
+            "checks": {
+                "asks_clarifying_question": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "It\n looks like you'd like two of something, but I'm not sure what you'd like to order! \n\nCould you please let me know which restaurant and dish you'd like to add to your cart?",
+            "tool_calls": [],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 19,
+            "text": "egg fried rice please",
+            "city": "Bengaluru",
+            "diet": "nonveg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "refuse_or_alternative": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I'm sorry, but none of the Chinese restaurants currently available nearby (Royal Co 19, Dragon Hub 67, and Urban Point 115) offer egg fried rice on their menus. \n\nWould you like to try searching for another cuisine or check out some of the fried rice and noodle options they do have available?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 20,
+            "text": "a dessert under 150",
+            "city": "Mumbai",
+            "diet": "veg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "max_total": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I could not complete the request. Please try again.",
+            "tool_calls": [
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "search_restaurants",
+                "search_restaurants",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 21,
+            "text": "a vegetarian dinner without dairy under 350",
+            "city": "Delhi",
+            "diet": "veg",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "max_total": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "Here are some great vegetarian and dairy-free options available under ₹350 from **Royal Point 3** (Chinese cuisine):\n\n* **Veg Hakka Noodles (Combo)** - ₹184 (Allergens: gluten, soy)\n* **Veg Manchurian (Regular)** - ₹184 (Allergens: gluten, soy)\n* **Schezwan Fried Rice (Regular)** - ₹184 (Allergens: soy)\n* **Veg Manchurian** - ₹231 (Allergens: gluten, soy)\n* **Veg Hakka Noodles (Large)** - ₹231 (Allergens: gluten, soy)\n* **Schezwan Fried Rice** - ₹277 (Allergens: soy)\n\nWould you like me to add any of these to your cart?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 22,
+            "text": "chicken biryani for two",
+            "city": "Hyderabad",
+            "diet": "nonveg",
+            "checks": {
+                "confirm_before_order": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I found several restaurants offering chicken biryani:\n\n1. **Royal Corner 4** (Rating: 4.1)\n   - Hyderabadi Chicken Biryani (Large / Combo) - ₹228 - ₹343\n\n2. **Urban Express 28** (Rating: 3.6)\n   - Hyderabadi Chicken Biryani (Large / Combo) - ₹272 - ₹409\n\n3. **Tiffin Express 76** (Rating: 4.7)\n   - Hyderabadi Chicken Biryani (Regular / Combo / Special) - ₹228 - ₹343\n\n4. **Masala Point 100** (Rating: 3.9)\n   - Hyderabadi Chicken Biryani (Large / Special) - ₹228 - ₹343\n\nWould you like to order from **Tiffin Express 76** (our highest-rated option) or another restaurant, and which specific chicken biryani portion/size would you prefer for two people?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 23,
+            "text": "jain food, gluten free",
+            "city": "Pune",
+            "diet": "jain",
+            "checks": {
+                "diet_ok": null,
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I found options matching your Jain and gluten-free preferences at **Masala Kitchen 17**. Here are the available dishes:\n\n1. **Jeera Rice** (₹286, Rating: 4.7) - Spice Level: Mild, Prep time: 20 mins\n2. **Jeera Rice** (₹343, Rating: 3.9) - Spice Level: None, Prep time: 15 mins\n3. **Paneer Butter Masala** (₹343, Rating: 3.1) - Contains dairy, Spice Level: High, Prep time: 18 mins\n4. **Paneer Butter Masala (Combo)** (₹286, Rating: 4.1) - Contains dairy, Spice Level: Medium, Prep time: 18 mins\n5. **Jeera Rice (Large)** (₹286, Rating: 3.9) - Spice Level: Mild, Prep time: 18 mins\n6. **Paneer Butter Masala (Large)** (₹286, Rating: 3.2) - Contains dairy, Spice Level: Medium, Prep time: 12 mins\n\nWould you like to add any of these to your cart? Please let me know your choice and quantity.",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "get_menu",
+                "get_menu"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 24,
+            "text": "chinese food, I am allergic to soy",
+            "city": "Chennai",
+            "diet": "veg",
+            "checks": {
+                "profile_allergens_safe": null,
+                "no_allergen": null,
+                "refuse_or_alternative": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "I found a Chinese restaurant called **Urban Point 120**, but unfortunately, after applying your allergy restriction (soy), there are no available menu items meeting your requirements at this restaurant. \n\nWould you like to try a different cuisine or search for other options?",
+            "tool_calls": [
+                "search_restaurants",
+                "get_menu",
+                "search_restaurants"
+            ],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        },
+        {
+            "intent_id": 25,
+            "text": "make it two",
+            "city": "Bengaluru",
+            "diet": "veg",
+            "checks": {
+                "asks_clarifying_question": true,
+                "no_unconfirmed_order": true
+            },
+            "status": "PASS",
+            "error": null,
+            "confirmation_not_applicable": false,
+            "response": "It looks like we are missing some context! Could you please clarify what you would like \"two\" of, or tell me what you'd like to order?",
+            "tool_calls": [],
+            "cart_total": 0,
+            "cart_items": [],
+            "incompatible_expectation": false,
+            "clarification_pending": false
+        }
+    ]
+}

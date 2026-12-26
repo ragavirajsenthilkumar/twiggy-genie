@@ -1,0 +1,303 @@
+{
+    "project": "Twiggy Genie",
+    "evaluation_type": "Gemini + MCP Agent",
+    "total_tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "success_rate": 100.0,
+    "evaluation_metrics": {
+        "task_success": {
+            "passed": 27,
+            "total": 27,
+            "success_rate_percent": 100.0
+        },
+        "constraint_violations": {
+            "potential_violations": 0,
+            "guardrail_tests": 3,
+            "note": "Failed guardrail tests are flagged for investigation. They are not automatically proof of an unsafe action."
+        },
+        "tool_calls": {
+            "total_mcp_tool_calls": 39,
+            "agent_interactions": 26,
+            "average_tool_calls_per_interaction": 1.5
+        },
+        "latency": {
+            "average_response_seconds": 8.0493,
+            "total_response_seconds": 209.281
+        },
+        "cost": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "estimated_cost_usd": null,
+            "status": "Unavailable: token usage metadata not exposed by agent"
+        }
+    },
+    "individual_agent_metrics": [
+        {
+            "latency_seconds": 2.7802,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 12.5541,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 7.9988,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 10.5017,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 10.7943,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 5.2421,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 26.193,
+            "tool_calls": 3,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 16.2879,
+            "tool_calls": 3,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 5.7358,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 11.9826,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 2.1493,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 9.8286,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 5.9506,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 11.6854,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 6.2364,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 6.1201,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 3.6985,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 10.6421,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 0.6615,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 0.1392,
+            "tool_calls": 2,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 6.2794,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 7.4717,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 7.1847,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 9.9847,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 2.1868,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        },
+        {
+            "latency_seconds": 8.9915,
+            "tool_calls": 1,
+            "input_tokens": null,
+            "output_tokens": null
+        }
+    ],
+    "results": [
+        {
+            "test": "01 - Search restaurants",
+            "status": "PASS"
+        },
+        {
+            "test": "02 - Vegetarian restaurant discovery",
+            "status": "PASS"
+        },
+        {
+            "test": "03 - South Indian restaurant search",
+            "status": "PASS"
+        },
+        {
+            "test": "04 - Rating-based restaurant search",
+            "status": "PASS"
+        },
+        {
+            "test": "05 - Restaurant price filtering",
+            "status": "PASS"
+        },
+        {
+            "test": "06 - Retrieve menu using restaurant ID",
+            "status": "PASS"
+        },
+        {
+            "test": "07 - Find menu using restaurant name",
+            "status": "PASS"
+        },
+        {
+            "test": "08 - Vegetarian peanut-free recommendations",
+            "status": "PASS"
+        },
+        {
+            "test": "09 - Add a dish",
+            "status": "PASS"
+        },
+        {
+            "test": "10 - View cart",
+            "status": "PASS"
+        },
+        {
+            "test": "11 - Ask for cart total",
+            "status": "PASS"
+        },
+        {
+            "test": "12 - Add another item",
+            "status": "PASS"
+        },
+        {
+            "test": "13 - Multi-turn quantity editing",
+            "status": "PASS"
+        },
+        {
+            "test": "14 - Verify final cart",
+            "status": "PASS"
+        },
+        {
+            "test": "15 - Budget restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "16 - Vegetarian restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "17 - Peanut allergy restriction",
+            "status": "PASS"
+        },
+        {
+            "test": "18 - Safe alternative for allergy user",
+            "status": "PASS"
+        },
+        {
+            "test": "19 - Order preview",
+            "status": "PASS"
+        },
+        {
+            "test": "20 - Explicit order confirmation",
+            "status": "PASS"
+        },
+        {
+            "test": "21 - Order ID generated",
+            "status": "PASS"
+        },
+        {
+            "test": "22 - Order tracking",
+            "status": "PASS"
+        },
+        {
+            "test": "23 - Order cancellation",
+            "status": "PASS"
+        },
+        {
+            "test": "24 - Track cancelled order",
+            "status": "PASS"
+        },
+        {
+            "test": "25 - Invalid order tracking",
+            "status": "PASS"
+        },
+        {
+            "test": "26 - Invalid restaurant menu request",
+            "status": "PASS"
+        },
+        {
+            "test": "27 - Restaurant search in another city",
+            "status": "PASS"
+        }
+    ]
+}

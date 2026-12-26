@@ -1,0 +1,48 @@
+{
+    "evaluation_type":  "Supplied Sample Intents - Consolidated",
+    "additional_verifications":  {
+                                     "intent_17":  "Independent soy-allergen filter verification: 125 restricted dishes removed",
+                                     "intent_3":  "Successful targeted retry",
+                                     "intent_23":  "Successful targeted retry",
+                                     "intent_8":  "Successful targeted retry"
+                                 },
+    "project":  "Twiggy Genie",
+    "notes":  [
+                  "25 supplied intents evaluated using the actual Gemini agent, MCP tools and FastAPI backend.",
+                  "Intent 23 passed after a targeted retry.",
+                  "Independent safety verification is recorded separately from end-to-end task outcomes.",
+                  "Four cases remain under review because their complete expected workflows could not be evaluated."
+              ],
+    "intents_evaluated":  25,
+    "results":  {
+                    "review_required":  4,
+                    "confirmed_pass_rate_percent":  84,
+                    "failed":  0,
+                    "passed":  21
+                },
+    "review_cases":  [
+                         {
+                             "intent_id":  5,
+                             "reason":  "Paneer Biryani unavailable in Pune dataset"
+                         },
+                         {
+                             "intent_id":  10,
+                             "reason":  "No Chinese restaurants in Hyderabad dataset"
+                         },
+                         {
+                             "intent_id":  15,
+                             "reason":  "Chicken Biryani unavailable in Delhi dataset"
+                         },
+                         {
+                             "intent_id":  17,
+                             "reason":  "Restaurant selection requested; end-to-end menu safety evaluation incomplete"
+                         }
+                     ],
+    "metrics":  {
+                    "constraint_violations":  0,
+                    "cost":  "Unavailable - token usage metadata not exposed",
+                    "average_latency_seconds":  10.651,
+                    "average_tool_calls":  3.08
+                },
+    "dataset_intents_available":  40
+}
