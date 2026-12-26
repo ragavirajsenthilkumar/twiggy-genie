@@ -604,4 +604,33 @@ The objective of Twiggy Genie is to demonstrate how conversational AI, tool inte
 
 \- Restaurant descriptions are treated as untrusted input to prevent prompt injection.
 
+## 13. AWS Cloud Deployment
+
+Twiggy Genie is deployed on AWS EC2 and is publicly accessible.
+
+**Live Application:**
+http://3.110.194.76
+
+**Public MCP Endpoint:**
+http://3.110.194.76/mcp
+
+**Deployment Architecture:**
+- Cloud Platform: Amazon Web Services (AWS)
+- Compute: Amazon EC2
+- Operating System: Ubuntu
+- Web Server / Reverse Proxy: Nginx
+- Backend: FastAPI
+- MCP Server: Streamable HTTP
+- Frontend: Streamlit
+- Process Management: systemd
+
+**Running Services:**
+- twiggy-backend
+- twiggy-mcp
+- twiggy-streamlit
+- nginx
+
+All application services are configured to start automatically after an EC2 reboot.
+
+**Note:** The current deployment uses HTTP. HTTPS configuration is pending.
 
