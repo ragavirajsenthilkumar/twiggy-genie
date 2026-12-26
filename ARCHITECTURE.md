@@ -6,11 +6,29 @@
 
 
 
-Twiggy Genie is an AI-powered food ordering application that allows users to discover restaurants, explore menus, manage carts, preview orders and place orders through a conversational AI interface.
+Twiggy Genie is an AI-powered food ordering application that allows users to discover restaurants, explore menus, manage shopping carts, preview orders, place orders, track orders and cancel orders through a conversational AI interface.
 
 
 
-The application uses Google Gemini as the AI agent, FastAPI as the commerce backend, MCP for tool integration and Streamlit as the user interface.
+The application integrates:
+
+
+
+\- Google Gemini as the AI agent.
+
+\- FastAPI as the commerce backend.
+
+\- MCP (Model Context Protocol) for standardized tool integration.
+
+\- Streamlit as the user interface.
+
+\- SQLite for authentication-related persistent storage.
+
+\- AWS EC2 for public cloud deployment.
+
+
+
+The system demonstrates how conversational AI can interact with backend commerce services through MCP tools while maintaining authentication, user isolation and order confirmation safeguards.
 
 
 
@@ -18,7 +36,7 @@ The application uses Google Gemini as the AI agent, FastAPI as the commerce back
 
 
 
-\### Architecture Diagram
+\### 2.1 Architecture Diagram
 
 
 
@@ -32,7 +50,7 @@ flowchart TD
 
 &#x20;   A\[Gemini AI Agent]
 
-&#x20;   M\[MCP Server<br/>Streamable HTTP]
+&#x20;   M\[MCP Server - Streamable HTTP]
 
 &#x20;   API\[FastAPI Commerce API]
 
@@ -66,11 +84,13 @@ flowchart TD
 
 
 
-\### Main Components
+\### 2.2 Main Components
 
 
 
 \*\*1. Streamlit UI\*\*
+
+
 
 \- Provides the conversational interface.
 
@@ -78,27 +98,37 @@ flowchart TD
 
 \- Displays agent responses and ordering interactions.
 
-\- Connects to the FastAPI backend and Gemini agent.
+\- Provides the interface for restaurant discovery and food ordering.
+
+\- Connects the user to the Gemini agent and application backend.
 
 
 
 \*\*2. Gemini AI Agent\*\*
 
+
+
 \- Understands natural-language food ordering requests.
 
-\- Uses Gemini for intent understanding and tool selection.
+\- Uses Google Gemini for intent understanding and tool selection.
 
 \- Communicates with the MCP server.
 
 \- Maintains conversation context.
 
-\- Requests clarification when necessary.
+\- Requests clarification when user instructions are ambiguous.
+
+\- Applies dietary and allergen-related filtering.
 
 \- Requires explicit confirmation before placing orders.
+
+\- Requests additional confirmation for orders above ₹2,000.
 
 
 
 \*\*3. MCP Server\*\*
+
+
 
 \- Uses the Python MCP SDK.
 
@@ -114,17 +144,21 @@ flowchart TD
 
 \*\*4. FastAPI Commerce Backend\*\*
 
+
+
 \- Handles authentication and profile management.
 
 \- Searches restaurants and menus.
 
 \- Applies restaurant, dietary, allergen and budget restrictions.
 
-\- Manages carts and orders.
+\- Manages shopping carts and orders.
 
 \- Calculates delivery ETA.
 
 \- Enforces order confirmation rules.
+
+\- Validates order ownership and confirmation IDs.
 
 \- Simulates order status transitions.
 
@@ -134,17 +168,43 @@ flowchart TD
 
 
 
+\### 3.1 Local Development Endpoints
+
+
+
 | Component | Endpoint |
 
 |---|---|
 
-| FastAPI Backend | http://127.0.0.1:8000 |
+| FastAPI Backend | `http://127.0.0.1:8000` |
 
-| MCP Server | http://127.0.0.1:8003/mcp |
+| MCP Server | `http://127.0.0.1:8003/mcp` |
 
-| Streamlit UI | http://localhost:8501 |
+| Streamlit UI | `http://localhost:8501` |
 
-| Evaluation Token | POST /api/eval/token |
+| Evaluation Token | `POST /api/eval/token` |
+
+
+
+\### 3.2 Public AWS Deployment Endpoints
+
+
+
+| Component | Public Endpoint |
+
+|---|---|
+
+| Streamlit Application | `http://3.110.194.76` |
+
+| MCP Server | `http://3.110.194.76/mcp` |
+
+
+
+The public application is hosted on an AWS EC2 instance.
+
+
+
+The current public deployment uses HTTP. HTTPS configuration is pending.
 
 
 
@@ -152,7 +212,7 @@ flowchart TD
 
 
 
-\### Persistent Data
+\### 4.1 Persistent Data
 
 
 
@@ -161,6 +221,8 @@ SQLite is used for authentication-related information.
 
 
 \*\*Users\*\*
+
+
 
 \- User ID
 
@@ -184,6 +246,8 @@ SQLite is used for authentication-related information.
 
 \*\*Authentication Sessions\*\*
 
+
+
 \- Session ID
 
 \- Associated user ID
@@ -198,7 +262,7 @@ The database establishes the relationship between users and their authentication
 
 
 
-\### Restaurant and Dish Data
+\### 4.2 Restaurant and Dish Data
 
 
 
@@ -208,6 +272,8 @@ Restaurant and dish information is loaded from the supplied Twiggy Genie dataset
 
 The dataset contains:
 
+
+
 \- 125 restaurants
 
 \- 3,125 dishes
@@ -216,11 +282,29 @@ The dataset contains:
 
 
 
-Restaurant and dish information includes fields such as cuisine, dietary classification, allergens, prices, ratings, preparation times and location.
+Restaurant and dish information includes fields such as:
 
 
 
-\### Commerce State
+\- Restaurant name
+
+\- Cuisine
+
+\- Rating
+
+\- Price information
+
+\- Dietary classification
+
+\- Allergen information
+
+\- Preparation time
+
+\- Location
+
+
+
+\### 4.3 Commerce State
 
 
 
@@ -240,7 +324,11 @@ These structures are maintained by the commerce module.
 
 
 
-\*\*Important:\*\* Commerce state is currently in memory rather than persisted in SQLite. Restarting the backend can therefore clear active carts, orders and confirmation records.
+\*\*Important limitation:\*\* Commerce state is currently stored in memory rather than persisted in SQLite. Restarting the backend can clear active carts, orders and confirmation records.
+
+
+
+Authentication-related SQLite data is stored separately from this in-memory commerce state.
 
 
 
@@ -248,7 +336,7 @@ These structures are maintained by the commerce module.
 
 
 
-The MCP server exposes the following tools:
+The MCP server exposes eight tools.
 
 
 
@@ -256,21 +344,21 @@ The MCP server exposes the following tools:
 
 |---|---|
 
-| search\_restaurants | Search restaurants using available filters |
+| `search\_restaurants` | Search restaurants using available filters |
 
-| get\_menu | Retrieve restaurant menu information |
+| `get\_menu` | Retrieve restaurant menu information |
 
-| add\_to\_cart | Add selected dishes to the cart |
+| `add\_to\_cart` | Add selected dishes to the cart |
 
-| view\_cart | Retrieve the current cart |
+| `view\_cart` | Retrieve the current cart |
 
-| preview\_order | Preview the order and generate a confirmation ID |
+| `preview\_order` | Preview the order and generate a confirmation ID |
 
-| place\_order | Place an order using a valid confirmation ID |
+| `place\_order` | Place an order using a valid confirmation ID |
 
-| track\_order | Retrieve order status |
+| `track\_order` | Retrieve order status |
 
-| cancel\_order | Cancel an eligible order |
+| `cancel\_order` | Cancel an eligible order |
 
 
 
@@ -278,39 +366,51 @@ All tools operate using the authenticated user's identity.
 
 
 
+The MCP server communicates with the FastAPI backend to perform commerce operations.
+
+
+
+Order placement requires a valid, unexpired preview confirmation.
+
+
+
 \## 6. Order Confirmation and Security Flow
 
 
 
-Order placement is protected by backend validation rather than relying only on the AI prompt.
+Order placement is protected by backend validation rather than relying only on AI agent instructions.
 
 
 
-The workflow is:
+\### 6.1 Order Workflow
 
 
 
-1\. The user requests food.
+1\. The user requests food through the conversational interface.
 
-2\. The agent searches restaurants and menus.
+2\. The Gemini agent understands the request.
 
-3\. The selected dishes are added to the user's cart.
+3\. The agent searches for suitable restaurants.
 
-4\. The agent requests an order preview.
+4\. The agent retrieves the selected restaurant's menu.
 
-5\. The backend generates a unique confirmation ID.
+5\. The selected dishes are added to the user's cart.
 
-6\. The agent displays the complete order preview.
+6\. The agent requests an order preview.
 
-7\. The user explicitly confirms the order.
+7\. The backend generates a unique confirmation ID.
 
-8\. The backend validates the confirmation ID.
+8\. The agent displays the complete order preview.
 
-9\. The backend places the order if all checks pass.
+9\. The user explicitly confirms the order.
+
+10\. The backend validates the confirmation ID.
+
+11\. The backend places the order if all validation checks pass.
 
 
 
-\### Confirmation Validation
+\### 6.2 Confirmation Validation
 
 
 
@@ -344,11 +444,15 @@ For orders above ₹2,000, the agent requests an additional confirmation.
 
 
 
+The agent is instructed not to call `place\_order` directly without the required user confirmation and valid preview.
+
+
+
 \## 7. Guardrail Architecture
 
 
 
-Safety restrictions are enforced in application code as well as through agent instructions.
+Safety restrictions are enforced through application code and agent instructions.
 
 
 
@@ -356,9 +460,9 @@ Implemented protections include:
 
 
 
-\- Allergen restrictions.
-
 \- Dietary preference restrictions.
+
+\- Allergen restrictions.
 
 \- Budget validation.
 
@@ -372,7 +476,13 @@ Implemented protections include:
 
 \- Protection against cross-user cart and order access.
 
-\- Resistance to instructions embedded in untrusted restaurant and dish descriptions.
+\- Clarification when restaurant, dish or quantity selection is ambiguous.
+
+\- Protection against instructions embedded in untrusted restaurant and dish descriptions.
+
+
+
+These controls help prevent unintended orders and protect user-specific commerce operations.
 
 
 
@@ -424,6 +534,10 @@ A simulator drives order status transitions.
 
 
 
+Cancellation is handled as a separate terminal order status.
+
+
+
 \## 9. Delivery ETA Calculation
 
 
@@ -446,6 +560,10 @@ The estimated total delivery time is calculated using preparation time plus trav
 
 
 
+The delivery destination coordinates are maintained separately from the user's current physical location.
+
+
+
 \## 10. Technology Stack and Design Trade-offs
 
 
@@ -460,17 +578,23 @@ The estimated total delivery time is calculated using preparation time plus trav
 
 | Google Gemini | Natural-language agent | Provides language understanding and tool calling |
 
-| MCP Python SDK | Tool integration | Exposes standard MCP tools |
+| MCP Python SDK | Tool integration | Exposes standardized MCP tools |
 
 | Streamlit | Web interface | Enables a lightweight Python-based interface |
 
-| SQLite | Authentication storage | Simple local relational database |
+| SQLite | Authentication storage | Simple relational database |
 
-| JSON dataset | Restaurant and dish catalogue | Uses the supplied assignment dataset |
+| JSON and CSV datasets | Restaurant and dish catalogue | Uses the supplied assignment dataset |
+
+| Nginx | Reverse proxy | Routes public requests to application services |
+
+| AWS EC2 | Cloud hosting | Hosts the deployed application |
+
+| systemd | Process management | Keeps application services running |
 
 
 
-\### Design Trade-offs
+\### 10.1 Design Trade-offs
 
 
 
@@ -510,11 +634,55 @@ Gemini provides natural-language understanding and tool selection. API availabil
 
 
 
-The project includes automated backend, agent, MCP and sample-intent evaluation scripts.
+The project includes automated backend, AI agent and sample-intent evaluation scripts.
 
 
 
-The consolidated sample-intent evaluation covered 25 supplied intents.
+\### 11.1 Backend Evaluation
+
+
+
+| Metric | Result |
+
+|---|---:|
+
+| Total tests | 59 |
+
+| Passed | 59 |
+
+| Failed | 0 |
+
+| Success rate | 100% |
+
+
+
+\### 11.2 AI Agent Evaluation
+
+
+
+| Metric | Result |
+
+|---|---:|
+
+| Total tests | 27 |
+
+| Passed | 27 |
+
+| Failed | 0 |
+
+| Success rate | 100% |
+
+| Potential constraint violations | 0 |
+
+| Average tool calls | 1.5 |
+
+
+
+\### 11.3 Supplied Sample-Intent End-to-End Evaluation (M6)
+
+
+
+The consolidated evaluation covered 25 supplied sample intents.
 
 
 
@@ -532,13 +700,25 @@ The consolidated sample-intent evaluation covered 25 supplied intents.
 
 | Confirmed success rate | 84% |
 
-| Constraint violations | 0 |
+| Constraint violations detected | 0 |
 
 | Average tool calls | 3.08 |
 
 | Average latency | 10.651 seconds |
 
-| Cost | Unavailable |
+| Estimated API cost | Unavailable |
+
+
+
+The initial evaluation produced 20 passes and 5 review cases.
+
+
+
+Intent #23 encountered a Gemini API rate limit but passed successfully when retried separately. The consolidated results therefore count intent #23 as passed.
+
+
+
+Four cases remain under review because their requested menu items or evaluation conditions did not allow every expected behaviour to be fully verified.
 
 
 
@@ -546,11 +726,51 @@ Cost is reported as unavailable because token-usage metadata was not exposed by 
 
 
 
+\### 11.4 External MCP Deployment Verification
+
+
+
+The public MCP endpoint was tested externally.
+
+
+
+The following checks succeeded:
+
+
+
+\- MCP initialization.
+
+\- Server information response.
+
+\- Session establishment.
+
+\- Discovery of all eight MCP tools.
+
+
+
 \## 12. Running the Application
 
 
 
-Refer to `README.md` for installation, environment configuration, starting the FastAPI backend, MCP server and Streamlit application.
+Refer to `README.md` for:
+
+
+
+\- Repository cloning.
+
+\- Python virtual environment creation.
+
+\- Dependency installation.
+
+\- Environment variable configuration.
+
+\- Starting the FastAPI backend.
+
+\- Starting the MCP server.
+
+\- Starting the Streamlit interface.
+
+\- Running evaluation scripts.
 
 
 
@@ -558,27 +778,143 @@ The `.env.example` file documents the environment variables required by the appl
 
 
 
-\## 13. Current Limitations
+\## 13. AWS Cloud Deployment Architecture
 
 
 
-\- Commerce state is stored in application memory.
-
-\- Cloud deployment is not currently implemented.
-
-\- Monetary LLM cost is unavailable without token-usage metadata.
-
-\- Production deployment would require persistent commerce storage and production-grade infrastructure.
+Twiggy Genie is deployed on Amazon Web Services using an EC2 instance.
 
 
 
-\## 14. Future Improvements
+\### 13.1 Deployment Components
+
+
+
+| Component | Implementation |
+
+|---|---|
+
+| Cloud Platform | Amazon Web Services |
+
+| Compute | Amazon EC2 |
+
+| Region | Asia Pacific (Mumbai) |
+
+| Operating System | Ubuntu |
+
+| Web Server / Reverse Proxy | Nginx |
+
+| Backend | FastAPI |
+
+| MCP Server | Streamable HTTP |
+
+| Frontend | Streamlit |
+
+| Process Management | systemd |
+
+
+
+\### 13.2 Public Endpoints
+
+
+
+\*\*Live Application\*\*
+
+
+
+`http://3.110.194.76`
+
+
+
+\*\*Public MCP Endpoint\*\*
+
+
+
+`http://3.110.194.76/mcp`
+
+
+
+\### 13.3 Running Services
+
+
+
+The following systemd services are configured:
+
+
+
+\- `twiggy-backend`
+
+\- `twiggy-mcp`
+
+\- `twiggy-streamlit`
+
+\- `nginx`
+
+
+
+The services are configured to start automatically after an EC2 reboot.
+
+
+
+\### 13.4 Deployment Verification
+
+
+
+The following deployment checks were completed:
+
+
+
+\- Public application opened successfully.
+
+\- Application login was verified.
+
+\- External MCP initialization succeeded.
+
+\- MCP server returned its server information.
+
+\- All eight MCP tools were discovered through the public endpoint.
+
+\- Application services were verified as active.
+
+
+
+\### 13.5 HTTPS Status
+
+
+
+The current deployment uses HTTP.
+
+
+
+HTTPS configuration with a valid SSL certificate remains pending.
+
+
+
+\## 14. Current Limitations
+
+
+
+\- Commerce state is stored in application memory rather than persistent database storage.
+
+\- HTTPS is not yet configured for the public deployment.
+
+\- Monetary LLM API cost is unavailable without token-usage metadata.
+
+\- Gemini API rate limits may affect evaluation runs.
+
+\- The application simulates order status transitions rather than integrating with a live restaurant delivery network.
+
+\- Production deployment would require additional infrastructure and reliability improvements.
+
+
+
+\## 15. Future Improvements
 
 
 
 \- Persistent cart and order storage.
 
-\- Cloud deployment.
+\- HTTPS configuration with a valid SSL certificate.
 
 \- Payment gateway integration.
 
@@ -587,4 +923,22 @@ The `.env.example` file documents the environment variables required by the appl
 \- Improved interactive shopping cart.
 
 \- Production database integration.
+
+\- Improved monitoring and observability.
+
+\- Production-grade deployment and scalability.
+
+
+
+\---
+
+
+
+\## Related Documentation
+
+
+
+\- `README.md` – Installation, configuration, application execution and evaluation instructions.
+
+\- `.env.example` – Example environment variable configuration.
 
