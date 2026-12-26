@@ -269,21 +269,10 @@ pip install -r requirements.txt
 \### Step 5: Configure environment variables
 
 
+Copy the example environment file:
 
-Create a `.env` file in the project root:
-
-
-
-```env
-
-GEMINI\_API\_KEY=YOUR\_GEMINI\_API\_KEY
-
-```
-
-
-
-Never upload your API key to GitHub.
-
+```powershell
+Copy-Item .env.example .env
 
 
 \## 7. Running the Application
