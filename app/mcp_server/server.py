@@ -1,5 +1,7 @@
+import os
 import httpx
 
+from dotenv import load_dotenv
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 
@@ -8,7 +10,13 @@ from mcp.server.mcpserver import Context
 # CONFIGURATION
 # =====================================================
 
-API_URL = "http://127.0.0.1:8000"
+load_dotenv()
+
+API_URL = os.getenv(
+    "BACKEND_API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
+
 
 mcp = MCPServer(
     name="Twiggy Genie MCP Server",
@@ -134,7 +142,6 @@ async def search_restaurants(
     # CUSTOMER LOCATION
 
     latitude = user.get("latitude")
-
     longitude = user.get("longitude")
 
     # VALIDATE CUSTOMER COORDINATES
@@ -180,7 +187,6 @@ async def search_restaurants(
     if latitude is not None and longitude is not None:
 
         params["latitude"] = latitude
-
         params["longitude"] = longitude
 
     # MAXIMUM DISTANCE
@@ -384,7 +390,7 @@ if __name__ == "__main__":
 
     mcp.run(
         transport="streamable-http",
-        host="127.0.0.1",
-        port=8003,
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "8003")),
         streamable_http_path="/mcp"
     )
